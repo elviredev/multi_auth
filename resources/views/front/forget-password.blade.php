@@ -4,9 +4,25 @@
 <a href="{{ route('register') }}">Register</a>
 
 
-<h1>User Forget Password Page</h1>
+<h1>User Forget Password</h1>
 
-<form action="" method="post">
+@if($errors->any())
+  @foreach ($errors->all() as $error)
+    {{ $error }}<br>
+  @endforeach
+@endif
+
+@if(session('success'))
+  {{ session('success') }}
+@endif
+
+@if(session('error'))
+  {{ session('error') }}
+@endif
+
+<form action="{{ route('forget_password_submit') }}" method="POST">
+  @csrf
+
   <table>
     <tr>
       <td>Email: </td>

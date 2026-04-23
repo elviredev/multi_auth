@@ -4,9 +4,25 @@
 <a href="{{ route('register') }}">Register</a>
 
 
-<h1>Login Page</h1>
+<h1>User Login</h1>
 
-<form action="" method="post">
+@if($errors->any())
+  @foreach ($errors->all() as $error)
+    {{ $error }}<br>
+  @endforeach
+@endif
+
+@if(session('success'))
+  {{ session('success') }}
+@endif
+
+@if(session('error'))
+  {{ session('error') }}
+@endif
+
+<form action="{{ route('login_submit') }}" method="POST">
+  @csrf
+
   <table>
     <tr>
       <td>Email: </td>
