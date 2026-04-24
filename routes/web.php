@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Front\FrontController;
 use App\Http\Controllers\User\UserController;
 use Illuminate\Support\Facades\Route;
 
+/* USER */
 Route::get('/', [FrontController::class, 'home'])->name('home');
 Route::get('/about', [FrontController::class, 'about'])->name('about');
 
@@ -22,5 +24,38 @@ Route::post('/reset-password/{token}/{email}',[FrontController::class,'reset_pas
 
 Route::middleware('auth')->group(function () {
   Route::get('/dashboard',[UserController::class,'dashboard'])->name('dashboard');
+  Route::get('/profile',[UserController::class,'profile'])->name('profile');
+  Route::post('/profile',[UserController::class,'profile_update'])->name('profile_update');
   Route::post('/logout',[UserController::class,'logout'])->name('logout');
 });
+
+/* ADMIN */
+Route::prefix('admin')->group(function () {
+  Route::get('/', function () {return redirect('/admin/login');});
+  Route::get('/login',[AdminController::class,'login'])->name('admin_login');
+  Route::post('/login',[AdminController::class,'login_submit'])->name('admin_login_submit');
+  Route::post('/logout',[AdminController::class,'logout'])->name('admin_logout');
+  Route::get('/forget-password',[AdminController::class,'forget_password'])->name('admin_forget_password');
+  Route::post('/forget_password_submit',[AdminController::class,'forget_password_submit'])->name('admin_forget_password_submit');
+  Route::get('/reset-password/{token}/{email}',[AdminController::class,'reset_password'])->name('admin_reset_password');
+  Route::post('/reset-password/{token}/{email}',[AdminController::class,'reset_password_submit'])->name('admin_reset_password_submit');
+
+});
+
+Route::middleware('admin')->prefix('admin')->group(function () {
+  Route::get('/dashboard',[AdminController::class,'dashboard'])->name('admin_dashboard');
+  Route::get('/profile',[AdminController::class,'profile'])->name('admin_profile');
+  Route::post('/profile',[AdminController::class,'profile_update'])->name('admin_profile_update');
+});
+
+
+
+
+
+
+
+
+
+
+
+

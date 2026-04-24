@@ -40,11 +40,7 @@ class FrontController extends Controller
       'password' => ['required'],
     ]);
 
-    $check = $request->all();
-    $data = [
-      'email' => $check['email'],
-      'password' => $check['password']
-    ];
+    $data = $request->only('email', 'password');
 
     if(Auth::guard('web')->attempt($data)) {
       if(Auth::guard('web')->user()->email_verified_at == null) {
